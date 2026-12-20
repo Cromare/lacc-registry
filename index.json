@@ -1,0 +1,118 @@
+{
+  "registry": 1,
+  "packs": [
+    {
+      "name": "power-ops",
+      "description": "Sleep, hibernate and battery status — the quick power verbs Windows never gave a voice to.",
+      "manifest": {
+        "version": "1.0.0",
+        "author": "LACC first-party"
+      },
+      "actions": [
+        {
+          "slug": "power.battery",
+          "title": "Battery status",
+          "description": "Charge level and state of the battery (no params).",
+          "category": "status",
+          "tier": "auto",
+          "command": "powershell -NoProfile -Command \"$b=Get-CimInstance Win32_Battery; if ($b) { 'charge=' + $b.EstimatedChargeRemaining + '% state=' + $b.BatteryStatus } else { 'no battery (desktop PC?)' }\"",
+          "risk_notes": "Read-only battery probe."
+        },
+        {
+          "slug": "power.sleep",
+          "title": "Sleep the PC",
+          "description": "Puts the computer to sleep (no params).",
+          "category": "power",
+          "tier": "confirm",
+          "command": "powershell -NoProfile -Command \"Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Application]::SetSuspendState('Suspend', $false, $true) | Out-Null; Write-Output 'sleeping'\"",
+          "risk_notes": "The PC sleeps immediately; unsaved work is kept in memory. Wake with any key."
+        },
+        {
+          "slug": "power.hibernate",
+          "title": "Hibernate the PC",
+          "description": "Hibernates the computer (no params). Needs hibernation enabled.",
+          "category": "power",
+          "tier": "confirm",
+          "command": "powershell -NoProfile -Command \"Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Application]::SetSuspendState('Hibernate', $false, $true) | Out-Null; Write-Output 'hibernating'\"",
+          "risk_notes": "Writes memory to disk and powers off. Reversible on wake; fails cleanly if hibernation is disabled."
+        }
+      ]
+    },
+    {
+      "name": "fun-ops",
+      "description": "Tiny joys: dice, coins, and a fortune cookie for Lumi to read out loud.",
+      "manifest": {
+        "version": "1.0.0",
+        "author": "LACC first-party"
+      },
+      "actions": [
+        {
+          "slug": "fun.roll",
+          "title": "Roll a dice",
+          "description": "Rolls an N-sided dice ({{sides}}, default 6 if omitted).",
+          "category": "fun",
+          "tier": "auto",
+          "command": "powershell -NoProfile -Command \"$s=[int]'{{sides}}'; if ($s -lt 2) { $s=6 }; 'rolled ' + (Get-Random -Minimum 1 -Maximum ($s+1))\"",
+          "risk_notes": "Pure fun; nothing changes."
+        },
+        {
+          "slug": "fun.flip",
+          "title": "Flip a coin",
+          "description": "Heads or tails (no params).",
+          "category": "fun",
+          "tier": "auto",
+          "command": "powershell -NoProfile -Command \"if ((Get-Random -Minimum 0 -Maximum 2) -eq 0) { 'heads' } else { 'tails' }\"",
+          "risk_notes": "Pure fun; nothing changes."
+        },
+        {
+          "slug": "fun.pick",
+          "title": "Pick one of your options",
+          "description": "Randomly picks one of {{options}} (comma-separated).",
+          "category": "fun",
+          "tier": "auto",
+          "command": "powershell -NoProfile -Command \"('{{options}}' -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) | Get-Random\"",
+          "risk_notes": "Pure fun; nothing changes."
+        }
+      ]
+    },
+    {
+      "name": "wallpaper-ops",
+      "description": "Wallpaper verbs: show the current background, set one from an image file, or roll a random one from a folder.",
+      "manifest": {
+        "version": "1.0.0",
+        "author": "LACC first-party"
+      },
+      "actions": [
+        {
+          "slug": "wall.current",
+          "title": "Current wallpaper",
+          "description": "Shows the path of the current desktop wallpaper (no params).",
+          "category": "theme",
+          "tier": "auto",
+          "command": "powershell -NoProfile -Command \"$w=(Get-ItemProperty 'HKCU:\\Control Panel\\Desktop' -Name WallPaper -ErrorAction SilentlyContinue).WallPaper; if ($w) { 'wallpaper: ' + $w } else { 'wallpaper: (solid color or slideshow)' }\"",
+          "risk_notes": "Read-only registry read."
+        },
+        {
+          "slug": "wall.set",
+          "title": "Set wallpaper",
+          "description": "Sets the desktop wallpaper to an image file ({{path}}).",
+          "category": "theme",
+          "tier": "confirm",
+          "command": "powershell -NoProfile -Command \"$p='{{path}}'; if (-not (Test-Path -LiteralPath $p)) { 'file not found: ' + $p; exit 1 }; Set-ItemProperty 'HKCU:\\Control Panel\\Desktop' -Name WallPaper -Value $p; Set-ItemProperty 'HKCU:\\Control Panel\\Desktop' -Name WallpaperStyle -Value 0; Set-ItemProperty 'HKCU:\\Control Panel\\Desktop' -Name TileWallpaper -Value 0; rundll32.exe user32.dll,UpdatePerUserSystemParameters 1, True; 'wallpaper set to ' + $p\"",
+          "risk_notes": "Changes your desktop background. Reversible: set another image. A few setups refresh on the next sign-in.",
+          "params_schema": "[{\"name\": \"path\", \"type\": \"path\"}]"
+        },
+        {
+          "slug": "wall.random",
+          "title": "Random wallpaper",
+          "description": "Picks a random image from a folder ({{folder}}, defaults to Pictures) and sets it as the wallpaper.",
+          "category": "theme",
+          "tier": "confirm",
+          "command": "powershell -NoProfile -Command \"$f='{{folder}}'; if (-not $f) { $f=[Environment]::GetFolderPath('MyPictures') }; $img=Get-ChildItem -LiteralPath $f -Include *.jpg,*.jpeg,*.png,*.bmp -Recurse -ErrorAction SilentlyContinue | Get-Random -ErrorAction SilentlyContinue; if (-not $img) { 'no images found in ' + $f; exit 1 }; Set-ItemProperty 'HKCU:\\Control Panel\\Desktop' -Name WallPaper -Value $img.FullName; Set-ItemProperty 'HKCU:\\Control Panel\\Desktop' -Name WallpaperStyle -Value 0; Set-ItemProperty 'HKCU:\\Control Panel\\Desktop' -Name TileWallpaper -Value 0; rundll32.exe user32.dll,UpdatePerUserSystemParameters 1, True; 'wallpaper set to ' + $img.FullName\"",
+          "risk_notes": "Changes your desktop background to a random image from the folder. Reversible: set another image.",
+          "params_schema": "[{\"name\": \"folder\", \"type\": \"path\"}]"
+        }
+      ]
+    }
+  ]
+}
