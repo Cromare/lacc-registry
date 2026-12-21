@@ -54,6 +54,8 @@ The registry is a delivery truck, never a back door:
 - `params_schema` (optional): typed params, `string | int | bool | enum | path`
   (`enum` adds `enum_values`). Templates reference params with `{{name}}`.
 - `manifest`: `version` + `author` (shown in the Gallery).
+- `examples` (optional): 2–3 phrases showing what a user can *say* to use the
+  pack ("roll a dice"). Shown in the Gallery — recognition over recall.
 
 ## Contributing
 
