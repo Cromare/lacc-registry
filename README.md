@@ -57,6 +57,18 @@ The registry is a delivery truck, never a back door:
 - `examples` (optional): 2–3 phrases showing what a user can *say* to use the
   pack ("roll a dice"). Shown in the Gallery — recognition over recall.
 
+## Reviews and reports (Store v0)
+
+The store's social layer lives on GitHub Issues — same trust model as the
+registry itself, no service to run:
+
+- **Reviews**: open an issue titled `review: <pack-name>` with what you
+  loved or hated. The in-app gallery links each pack to its reviews.
+- **Reports**: the gallery's *report* link files a pre-filled issue.
+  Malicious packs are removed at the next PR review.
+- **Author pages**: the manifest `author` is a GitHub handle in the
+  gallery; it links to your profile.
+
 ## Contributing
 
 Open a PR. Review bar (the Raycast lesson): a pack must do what it says,
