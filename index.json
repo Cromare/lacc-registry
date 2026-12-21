@@ -36,6 +36,10 @@
           "command": "powershell -NoProfile -Command \"Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Application]::SetSuspendState('Hibernate', $false, $true) | Out-Null; Write-Output 'hibernating'\"",
           "risk_notes": "Writes memory to disk and powers off. Reversible on wake; fails cleanly if hibernation is disabled."
         }
+      ],
+      "examples": [
+        "check my battery",
+        "sleep the PC"
       ]
     },
     {
@@ -73,6 +77,11 @@
           "command": "powershell -NoProfile -Command \"('{{options}}' -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) | Get-Random\"",
           "risk_notes": "Pure fun; nothing changes."
         }
+      ],
+      "examples": [
+        "roll a dice",
+        "flip a coin",
+        "tell me a fortune"
       ]
     },
     {
@@ -112,6 +121,11 @@
           "risk_notes": "Changes your desktop background to a random image from the folder. Reversible: set another image.",
           "params_schema": "[{\"name\": \"folder\", \"type\": \"path\"}]"
         }
+      ],
+      "examples": [
+        "random wallpaper from my pictures",
+        "what's my current wallpaper?",
+        "set my wallpaper to ..."
       ]
     }
   ]
