@@ -128,5 +128,31 @@
         "set my wallpaper to ..."
       ]
     }
+  ],
+  "voices": [
+    {
+      "name": "Lessac — warm and clear (US)",
+      "file": "en_US-lessac-medium.onnx",
+      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx",
+      "say": "the voice Lumi ships with"
+    },
+    {
+      "name": "Amy — bright and upbeat (US)",
+      "file": "en_US-amy-medium.onnx",
+      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/amy/medium/en_US-amy-medium.onnx",
+      "say": "cheerful mornings"
+    },
+    {
+      "name": "Ryan — calm narrator (US)",
+      "file": "en_US-ryan-medium.onnx",
+      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/medium/en_US-ryan-medium.onnx",
+      "say": "bedtime stories"
+    },
+    {
+      "name": "Alan — a British accent (UK)",
+      "file": "en_GB-alan-medium.onnx",
+      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_GB/alan/medium/en_GB-alan-medium.onnx",
+      "say": "for the fancy occasions"
+    }
   ]
 }
